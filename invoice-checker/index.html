@@ -5,29 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>統一發票對獎</title>
 <style>
-:root{--page:#e6e9e4;--slip:#fafaf6;--ink:#1d2125;--muted:#5d656b;--rule:#c4c9c1;--stamp:#b3261e;--ok:#2d5a3d;
+:root{--page:#fceee0;--slip:#fffaf5;--ink:#22314b;--muted:#62697b;--rule:#f2dcc8;--stamp:#b24a15;--accent:#bf521c;--on:#ffffff;--deco:#f7be92;--blue:#005cc8;
  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}
-@media (prefers-color-scheme:dark){:root{--page:#16191b;--slip:#202427;--ink:#eceee9;--muted:#9aa2a8;--rule:#3a4044;--stamp:#ff8a80;--ok:#8fd1a6}}
+@media (prefers-color-scheme:dark){:root{--page:#0f1b2d;--slip:#172840;--ink:#fbebdd;--muted:#a9b1c2;--rule:#2c4160;--stamp:#f7b983;--accent:#f4a86e;--on:#0f1b2d;--deco:#f4a86e;--blue:#6ab0ff}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);line-height:1.6}
 main{max-width:30rem;margin:0 auto;padding:1.25rem 1rem 3rem}
-.slip{background:var(--slip);padding:1.25rem 1.25rem 1.5rem;border-top:.35rem solid var(--ink)}
+.slip{background:var(--slip);padding:1.25rem 1.25rem 1.5rem;border-top:.35rem solid var(--deco)}
 h1{font-size:1.15rem;margin:0 0 .75rem;letter-spacing:.04em}
 h2{font-size:.95rem;margin:1.4rem 0 .4rem;color:var(--muted);font-weight:600}
 .rule{border:0;border-top:1px dashed var(--rule);margin:1rem 0}
 .tabs{display:flex;gap:.4rem;flex-wrap:wrap}
 button,input{font:inherit;color:inherit}
 .tab{background:none;border:1px solid var(--rule);padding:.3rem .7rem;cursor:pointer}
-.tab[aria-pressed=true]{background:var(--ink);color:var(--slip);border-color:var(--ink)}
-:focus-visible{outline:2px solid var(--stamp);outline-offset:2px}
+.tab[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .note{margin:.75rem 0 0;padding:.5rem .7rem;border-left:3px solid var(--rule);font-size:.9rem}
 .note.warn{border-color:var(--stamp)}
 .prize{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.2rem 0}
 .prize b{font-size:1.25rem;letter-spacing:.08em}
 .prize span{color:var(--muted);font-size:.85rem}
 .row{display:flex;gap:.5rem;margin-top:.4rem}
-input[type=text]{flex:1;min-width:0;padding:.6rem .7rem;border:1px solid var(--ink);background:var(--slip);font-size:1.25rem;letter-spacing:.12em}
-.add{padding:.6rem 1rem;background:var(--ink);color:var(--slip);border:0;cursor:pointer}
+input[type=text]{flex:1;min-width:0;padding:.6rem .7rem;border:1px solid var(--accent);background:var(--slip);font-size:1.25rem;letter-spacing:.12em}
+.add{padding:.6rem 1rem;background:var(--accent);color:var(--on);border:0;cursor:pointer}
 .add:disabled{opacity:.4;cursor:not-allowed}
 .hint{min-height:1.5rem;margin:.4rem 0 0;font-size:.9rem;color:var(--muted)}
 ul{list-style:none;margin:0;padding:0}
@@ -44,8 +44,12 @@ li button{background:none;border:0;color:var(--muted);cursor:pointer;padding:0 .
 .sub{color:var(--muted);font-size:.9rem;margin-top:.3rem}
 .modes{display:flex;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 .6rem}
 .mini{background:none;border:1px solid var(--rule);padding:.05rem .5rem;font-size:.8rem;cursor:pointer;color:var(--ink)}
-li{flex-wrap:wrap;align-items:center}
-li .res{flex:1;text-align:right}
+li{align-items:center}
+.who{flex:1;min-width:0}
+.who small{display:block;color:var(--muted);font-size:.78rem;letter-spacing:0}
+li .res{white-space:nowrap;text-align:right}
+.hit{color:var(--blue);font-weight:700}
+input[type=checkbox]{accent-color:var(--blue)}
 li.pending .res{color:var(--ink);font-weight:600}
 li.pending{border-left:3px solid var(--stamp);padding-left:.5rem}
 .tools{display:flex;gap:.5rem;align-items:center;margin-top:.5rem}
