@@ -37,9 +37,23 @@ async function init() {
 }
 
 function resultText(r) {
-  if (r.state === 'pending') return r.hint === 'check' ? '末3碼同特別獎/特獎，須對8碼' : '至少六獎 $200，待對8碼';
-  if (r.hit) return `${r.hit.label} ${money(r.hit.amount)}${r.hit.manual ? '（人工確認）' : ''}`;
+  if (r.state === 'pending') return r.hint === 'check' ? '待對8碼' : '至少 $200';
+  if (r.hit) return `${r.hit.label} ${money(r.hit.amount)}`;
   return '未中獎';
+}
+function subText(r) {
+  if (r.state === 'pending') return r.hint === 'check' ? '末3碼同特別獎/特獎' : '末3碼同頭獎，待對8碼';
+  return r.hit?.manual ? '人工確認' : '';
+}
+// 標藍＝已構成中獎：只有末3碼時，僅限末3碼同頭獎（至少六獎）或已人工確認六獎；
+// 末3碼只同特別獎/特獎者尚未中獎，不標藍。8碼完整且中獎：整組號碼標藍。
+function numberEl(r) {
+  const n = el('span', { className: 'no' });
+  if (r.number) { n.append((r.serial ? r.serial + '-' : '') + r.number); if (r.hit) n.classList.add('hit'); return n; }
+  n.append('＊＊＊＊＊');
+  const won = r.hit || (r.state === 'pending' && r.hint === 'sixth');
+  n.append(won ? el('b', { className: 'hit', textContent: r.last3 }) : r.last3);
+  return n;
 }
 
 function render() {
@@ -81,8 +95,9 @@ function render() {
       onclick: () => { rec(r.id).manual = r.hint === 'check' ? 'none' : 'sixth'; state.last = { id: r.id, kind: 'manual' }; save(); render(); },
     }));
     acts.push(el('button', { type: 'button', className: 'mini', textContent: '刪除', onclick: () => { state.records = state.records.filter(x => x.id !== r.id); state.last = null; save(); render(); } }));
+    const sub = subText(r);
     return el('li', { className: r.state === 'pending' ? 'pending' : r.hit ? 'win' : '' },
-      el('span', { className: 'no', textContent: r.number ? (r.serial ? r.serial + '-' : '') + r.number : '＊＊＊＊＊' + r.last3 }),
+      el('div', { className: 'who' }, numberEl(r), ...(sub ? [el('small', { textContent: sub })] : [])),
       el('span', { className: 'res', textContent: resultText(r) }), ...acts);
   }) : [el('li', { className: 'empty', textContent: '尚無符合的發票。第一輪輸入末 3 碼後按 Enter。' })]));
 
